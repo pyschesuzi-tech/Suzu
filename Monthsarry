@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My One-Month Anniversary Surprise</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap">
+
+    <style>
+        /* --- General CSS Styles --- */
+        :root {
+            --soft-pink: #fdf2f8;
+            --rose-gold: #b76e79;
+            --cream: #fffaf0;
+            --light-red: #ffcccb;
+            --font-main: 'Poppins', sans-serif;
+            --font-heading: 'Playfair Display', serif;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: var(--font-main);
+            background-color: var(--soft-pink);
+            overflow: hidden; /* Important: Disable normal scroll, navigation handled by JS */
+            color: #333;
+        }
+
+        /* --- Master Container for Sections --- */
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.8s ease-in-out; /* Smooth slide navigation */
+        }
+
+        /* --- Common Slide Styles --- */
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            opacity: 0; /* Hidden initially, controlled by active class */
+            transition: opacity 0.5s ease-in-out;
+            position: relative;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        /* --- Premium Elements and Buttons --- */
+        button {
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(183, 110, 121, 0.3);
+            font-family: var(--font-main);
+            font-weight: 600;
+        }
+
+        .btn-rose-gold {
+            background-color: var(--rose-gold);
+            color: white;
+        }
+
+        .btn-rose-gold:hover {
+            transform: translateY(-3px);
+            background-color: #a05d69;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* --- Page 1: Password Screen --- */
+        #page1 {
+            background: radial-gradient(circle, var(--soft-pink) 0%, var(--light-red) 100%);
+        }
+
+        .password-card {
+            background: white;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .heart-icon-lg {
+            font-size: 80px;
+            color: var(--rose-gold);
+            animation: heartbeat 1.5s infinite;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .password-field {
+            margin: 25px 0;
+            padding: 15px;
+            width: 80%;
+            border-radius: 12px;
+            border: 2px solid var(--light-red);
+            font-size: 1.3rem;
+            text-align: center;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .error-message {
+            color: red;
+            font-style: italic;
+            height: 1.2rem;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Page 2: Welcome Screen --- */
+        #page2 {
+            background: linear-gradient(to right, var(--cream), var(--soft-pink));
+        }
+
+        .welcome-content {
+            z-index: 10;
+        }
+
+        .monthsary-text {
+            color: var(--rose-gold);
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* --- Page 3: Love Letter --- */
+        #page3 {
+            background: linear-gradient(135deg, var(--light-red), var(--soft-pink));
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid rgba(183, 110, 121, 0.3);
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 20px rgba(183, 110, 121, 0.5);
+            animation: glow-pulse 3s infinite alternate;
+        }
+
+        .letter-content {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        /* The typewriter container needs to have display: inline-block */
+        .typewriter {
+            display: inline-block;
+        }
+
+        .typewriter p {
+            overflow: hidden; /* Ensures the content is not revealed until the animation */
+            border-right: 0.15em solid var(--rose-gold); /* The typwriter cursor */
+            white-space: pre-wrap; /* Keeps newlines */
+            margin: 0 auto; /* Gives that scrolling effect as the typing happens */
+            margin-bottom: 20px;
+            /* Animation timing is controlled per-paragraph by JS */
+            opacity: 0;
+            display: inline-block;
+        }
+
+        /* --- Page 4: Photo Gallery --- */
+        #page4 {
+            background-color: var(--cream);
+            flex-direction: column;
+            justify-content: flex-start;
+            padding-top: 80px;
+        }
+
+        .gallery-title {
+            margin-bottom: 40px;
+        }
+
+        .carousel-container {
+            width: 85%;
+            max-width: 900px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide {
+            flex: 0 0 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .gallery-img {
+            max-width: 100%;
+            max-height: 450px;
+            border-radius: 12px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .heart-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            color: var(--rose-gold);
+            font-size: 40px;
+            transition: transform 0.3s ease-out;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        /* Activate heart overlay and scale on hover */
+        .carousel-slide:hover .heart-overlay {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Standard Lightbox Structure (Hidden by default) */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .lightbox-img {
+            max-width: 95%;
+            max-height: 95%;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(183, 110, 121, 0.7);
+        }
+
+        /* --- Page 5: Music Section --- */
+        #page5 {
+            background-color: var(--soft-pink);
+            flex-direction: column;
+            padding: 50px;
+        }
+
+        .music-title {
+            margin-bottom: 50px;
+        }
+
+        .music-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            max-width: 800px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .music-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 320px;
+            height: 400px;
+            background: white;
+            border: 1px solid var(--light-red);
+        }
+
+        /* Aesthetic vinyl record next to player */
+        .vinyl-record-container {
+            width: 180px;
+            height: 180px;
+            perspective: 1000px;
+        }
+
+        .vinyl-record {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #333 20%, #111 60%, #000 70%);
+            border: 8px solid #555;
+            animation: spin 6s linear infinite;
+            position: relative;
+            box-shadow: 0 0 20px rgba(183, 110, 121, 0.4);
+            transform-style: preserve-3d;
+        }
+
+        /* Center white part of vinyl */
+        .vinyl-record::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: #fdf2f8;
+            border: 2px solid #aaa;
+        }
+
+        /* Add shiny surface effect */
+        .vinyl-record::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 100%);
+            pointer-events: none;
+        }
+
+        /* --- Page 6: Final Surprise --- */
+        #page6 {
+            background: linear-gradient(135deg, var(--rose-gold), var(--cream));
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        /* The large animated heart */
+        .giant-heart {
+            font-size: 200px;
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: heartbeat 1.5s infinite;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        .final-content {
+            z-index: 5;
+            max-width: 80%;
+            margin: 0 auto;
+        }
+
+        .forever-text {
+            color: white;
+            font-size: 3.8rem;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+            margin-bottom: 30px;
+        }
+
+        .count-up-box {
+            font-size: 1.6rem;
+            margin-top: 20px;
+            color: #444;
+            background: rgba(255, 255, 255, 0.55);
+            padding: 15px 30px;
+            border-radius: 12px;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        /* Container for explosive hearts */
+        .heart-explode-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* --- Global / Recurring Keyframe Animations --- */
+        @keyframes heartbeat {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.15); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        @keyframes glow-pulse {
+            0% { box-shadow: 0 0 15px rgba(183, 110, 121, 0.5); }
+            100% { box-shadow: 0 0 40px rgba(183, 110, 121, 1); }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--rose-gold); }
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Fireworks animation, used later in JS */
+        @keyframes fireworks {
+            0% { transform: scale(0.1); opacity: 1; }
+            50% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+
+        /* Standard floating element animation (upwards) */
+        .floating-heart, .floating-petal {
+            position: absolute;
+            pointer-events: none;
+            animation: float-upwards 6s linear infinite;
+        }
+
+        @keyframes float-upwards {
+            0% { transform: translateY(0); opacity: 0; }
+            5% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Exploding elements from final button click */
+        @keyframes explode {
+            0% { transform: scale(0.1) translate(0, 0); opacity: 1; }
+            100% { transform: scale(1.6) translate(var(--x), var(--y)); opacity: 0; }
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .monthsary-text { font-size: 2.2rem; }
+            .giant-heart { font-size: 150px; }
+            .forever-text { font-size: 2.2rem; }
+            .carousel-container { width: 92%; }
+            .gallery-img { max-height: 280px; }
+            .music-content { flex-direction: column; gap: 20px; }
+            .vinyl-record-container { width: 120px; height: 120px; margin-top: 15px;}
+            .vinyl-record::after { width: 18px; height: 18px; }
+            .music-card { width: 100%; height: 380px; max-width: 320px; }
+            .password-card { padding: 30px; width: 90%; }
+            h1, h2 { font-size: 1.8rem; }
+            .count-up-box { font-size: 1.2rem; padding: 10px 20px;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide-container" id="slideContainer">
+    
+    <div class="slide active" id="page1">
+        <div class="password-card">
+            <span class="heart-icon-lg">&#x2764;</span>
+            <h2>Unlock My Surprise ❤️</h2>
+            <input type="password" id="passwordInput" class="password-field" placeholder="Enter password...">
+            <div class="error-message" id="errorMessage"></div>
+            <button class="btn-rose-gold" id="unlockButton">Unlock My Surprise ❤️</button>
+        </div>
+    </div>
+
+    <div class="slide" id="page2">
+        <div class="welcome-content fade-in" style="animation-delay: 0.5s;">
+            <h1 class="monthsary-text">Happy Monthsary Baby ❤️</h1>
+            <p>I Love You So Much</p>
+            <button class="btn-rose-gold" id="toLetterButton">Open My Message 💌</button>
+        </div>
+        <div id="welcomeHearts" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index: 1;"></div>
+    </div>
+
+    <div class="slide" id="page3">
+        <div class="glass-card">
+            <div class="typewriter letter-content" id="typewriterLetter">
+                <p>Hi Baby,</p>
+                <p>Happy Monthsary po! I know it's been difficult yung relasyon natin. Ang daming nangyari, at halos magkasikatan na tayo because of our problems, but we still managed to fix those and find our way back to each other.</p>
+                <p>I'm really sorry for everything, baby. Hindi naging madali para sa ating dalawa, but andito pa rin tayo, still choosing to come back to each other.</p>
+                <p>Mahal na mahal po kita. Kahit ano pa man ang mangyari, ikaw pa rin ang uuwian ko, ikaw pa rin ang tahanan at pahinga ko.</p>
+                <p>Thank you for loving me endlessly, baby. Thank you for accepting me for who I am, especially my attitude ☹️. I love you po sobra. Ikaw lang po lagi, at ikaw lang ang pipiliin ko araw-araw.</p>
+                <p>Happy motmot poooo! Take care, okieee? No no pabaya sa sarili, okiee? I love youuuuu ❤️</p>
+            </div>
+            <button class="btn-rose-gold" id="toGalleryButton">View Our Memories 📸</button>
+        </div>
+    </div>
+
+    <div class="slide" id="page4">
+        <h2 class="gallery-title">Our Beautiful Memories ❤️</h2>
+        <div class="carousel-container">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-slide">
+                    <img src="photo1.jpg" alt="Memory 1" class="gallery-img">
+                    <span class="heart-overlay">&#x2764;</span>
+                </div>
+                <div class="carousel-slide">
+                    <img src="photo2.jpg" alt="Memory 2" class="gallery-img">
+                    <span class="heart-overlay">&#x2764;</span>
+                </div>
+                <div class="carousel-slide">
+                    <img src="photo3.jpg" alt="Memory 3" class="gallery-img">
+                    <span class="heart-overlay">&#x2764;</span>
+                </div>
+                <div class="carousel-slide">
+                    <img src="photo4.jpg" alt="Memory 4" class="gallery-img">
+                    <span class="heart-overlay">&#x2764;</span>
+                </div>
+                <div class="carousel-slide">
+                    <img src="photo5.jpg" alt="Memory 5" class="gallery-img">
+                    <span class="heart-overlay">&#x2764;</span>
+                </div>
+            </div>
+        </div>
+        <button class="btn-rose-gold" id="toMusicButton">Next ❤️</button>
+    </div>
+
+    <div class="slide" id="page5">
+        <h2 class="music-title">Our Song 🎵</h2>
+        <div class="music-content">
+            <div class="music-card">
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/1P6X73h971A0413k7kXgBw?utm_source=generator" width="100%" height="100%" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <div class="vinyl-record-container">
+                <div class="vinyl-record"></div>
+            </div>
+        </div>
+        <button class="btn-rose-gold" id="toFinalButton">Next ❤️</button>
+    </div>
+
+    <div class="slide" id="page6">
+        <span class="giant-heart">&#x2764;</span>
+        <div class="final-content fade-in" style="animation-delay: 0.5s;">
+            <h1 class="forever-text">Forever Starts With Us ❤️</h1>
+            <p>Thank you for being my safe place, my home, my comfort, and my greatest blessing.</p>
+            <p>No matter how many challenges come our way, I will continue choosing you every single day.</p>
+            <p>You are my favourite person, my pahinga, my happiness, and my forever.</p>
+            <p>Happy 1st Monthsary, Baby ❤️</p>
+            <div class="count-up-box" id="countUp">
+                1 Month Down, Forever To Go ❤️
+            </div>
+        </div>
+        <button class="btn-rose-gold" id="finalButton">I Love You Forever ❤️</button>
+        <div class="heart-explode-area" id="heartExplosion"></div>
+        <div id="finalEffects" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index: 1;"></div>
+    </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+    <img src="" alt="" class="lightbox-img" id="lightboxImg">
+</div>
+
+<script>
+    // --- JavaScript Logic ---
+    document.addEventListener("DOMContentLoaded", function() {
+        const slideContainer = document.getElementById('slideContainer');
+        const slides = document.querySelectorAll('.slide');
+        let currentSlideIndex = 0;
+
+        // Function to smoothly navigat
